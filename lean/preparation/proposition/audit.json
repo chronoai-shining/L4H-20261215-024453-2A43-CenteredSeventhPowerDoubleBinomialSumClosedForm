@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n = 0 时只剩指标对 (0,0)，两项二项式系数均为 1，绝对值为 0，因此定义值为 0。冻结命题在该点的闭式前提为假。",
+      "clause": "argument-domain",
+      "conclusion": "每个满足来源闭式条件的整数都有唯一的自然数表示。自然数参数完整保留来源断言所需的范围。",
+      "definitions": "Lean 的 ℕ 对应从零开始的整数。两个求和指标在 ℤ 中取值，双和归入 ℚ。",
+      "dependencies": "自然数到整数的嵌入给出居中的指标区间，整数和自然数到有理数的嵌入保持求和项的整数值。",
+      "hypotheses": "README 的定义域为非负整数，原式 (5.9) 和刊本式 (27) 的闭式域另外要求 n ≥ 2。",
+      "nonvacuity": "n = 1 和 n = 2 都是定义的有效输入，直接求和分别得 12 和 7840。",
+      "quantifiers": "定义对每个自然数 n 给出一个值。命题随后对所有 n ≥ 2 断言闭式，并单列 n = 1。",
+      "scope_and_credit": "README 第 25 行对应 Target 第 7 行。四位原作者在预印本第 3 页给出记号，第 10 页确定具体闭式的范围。https://arxiv.org/pdf/1411.1477v1#page=3 https://arxiv.org/pdf/1411.1477v1#page=10",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "i 或 j 取 −n 或 n 时，其二项式系数分别是 C(2n,0) 与 C(2n,2n)，值均为 1。n = 0 时上下端点重合。",
+      "clause": "inclusive-indices",
+      "conclusion": "每个支集内的有序对恰好计入一次。支集外至少有一个二项式因子为零，因此写出有限上下限保留来源双和。",
+      "definitions": "整数 Finset.Icc 收录两个端点，嵌套求和枚举 (2n+1)² 个有序指标对。",
+      "dependencies": "依赖整数闭区间成员条件、两个有限和及二项式系数零延拓。",
+      "hypotheses": "n ≥ 0 保证下端点不大于上端点。来源式 (5.1) 与 (19) 的零延拓约定允许把有效支集写成该闭区间的笛卡尔积。",
+      "nonvacuity": "n = 1 时恰有九个有序对。(−1,1) 和 (1,−1) 均贡献 2。",
+      "quantifiers": "每个固定 n 下，外层 i 和内层 j 各自独立遍历所有满足 −n ≤ i,j ≤ n 的整数。",
+      "scope_and_credit": "README 第 25 行与 Target 第 8 行对应。原作者的定义见预印本第 9 页式 (5.1) 与刊本式 (19)。https://arxiv.org/pdf/1411.1477v1#page=9 https://cs.uwaterloo.ca/journals/JIS/VOL19/Brent/brent9.tex",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "取端点时下参数可等于 0 或 2n。中心指标 0 的系数是 C(2n,n)。",
+      "clause": "binomial-weights",
+      "conclusion": "两个 Nat.choose 的乘积在有理数中等于来源的系数乘积。",
+      "definitions": "两个下参数由整数 n+i 和 n+j 给出，经 Int.toNat 转为自然数。Nat.choose 按标准二项式系数取值，结果精确嵌入 ℚ。",
+      "dependencies": "依赖整数加法、非负整数到自然数的转换、Nat.choose 及自然数到有理数的标准嵌入。",
+      "hypotheses": "区间条件给出 0 ≤ n+i ≤ 2n 和 0 ≤ n+j ≤ 2n，所以两次转换都保留原下参数。",
+      "nonvacuity": "n = 2、i = −1、j = 0 时得到 C(4,1)C(4,2) = 24。",
+      "quantifiers": "每个允许的 n 和每个有序对 (i,j) 取一对二项式系数，两处上参数均为 2n。",
+      "scope_and_credit": "README 第 7 行与 Target 第 9、10 行对应。上参数和两个平移指标来自预印本式 (5.1) 和刊本式 (19)。https://arxiv.org/pdf/1411.1477v1#page=9 https://cs.uwaterloo.ca/journals/JIS/VOL19/Brent/brent9.tex",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "t = −n 给出合法下参数 0。紧邻的 t = −n−1 给出 −1，来源权重为零。t = n+1 给出 2n+1，权重同样为零。",
+      "clause": "zero-extension",
+      "conclusion": "来源约定中的零项可从和中删除。Icc 先限制指标，再执行 Int.toNat，因而负的下参数永远不会被截为零后误计成 C(2n,0)。",
+      "definitions": "来源约定在 k < 0 或 k > N 时令 C(N,k) = 0。取 N = 2n、k = n+t，合法下参数与 t ∈ [−n,n] 等价。",
+      "dependencies": "依赖来源二项式系数约定和整数不等式 −n ≤ t ≤ n 与 0 ≤ n+t ≤ 2n 的等价。",
+      "hypotheses": "t < −n 蕴含 n+t < 0，t > n 蕴含 n+t > 2n。两种越界情况都在实际求和前由 Icc 排除。",
+      "nonvacuity": "n = 1 时 t = −1、0、1 的权重为 1、2、1，t = −2、2 的来源权重均为零。",
+      "quantifiers": "固定 n ≥ 0 后，可对任一整数指标 t 用同一个支集论证处理 i 和 j。",
+      "scope_and_credit": "README 第 25 行的零延拓在 Target 第 8 行落实为有限支集。记号约定见预印本第 3 页与刊本 §1.1。https://arxiv.org/pdf/1411.1477v1#page=3 https://cs.uwaterloo.ca/journals/JIS/VOL19/Brent/brent9.tex",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "i = j 时权重为 0。i = −1、j = 1 时差为 −2，绝对值为 2。i = j = 0 时指数仍为 7。",
+      "clause": "absolute-seventh-powers",
+      "conclusion": "目标实现 |i⁷−j⁷|。互换 i,j 会使绝对值内的差变号，权重保持相等。因此 Krattenthaler 和 Schneider 写出的 |j⁷−i⁷| 给出同一个双和。",
+      "definitions": "先把整数指标嵌入 ℚ，各取七次幂，再相减并取绝对值。整数嵌入保持幂、减法和绝对值。",
+      "dependencies": "依赖有理数整数嵌入、自然数指数的幂及 abs 的对称性。",
+      "hypotheses": "原定义取 α = 7、β = 1。七为奇数，故负的非零指标仍有负的七次幂。",
+      "nonvacuity": "n = 2、i = −2、j = 1 时权重为 129，且两个二项式系数均非零。",
+      "quantifiers": "对双和中的每一个有序对都按同一规则取权重。",
+      "scope_and_credit": "README 第 7 行对应 Target 第 11 行。七次幂权重取自预印本式 (5.1)、(5.9) 及刊本式 (19)、(27)。https://arxiv.org/pdf/1411.1477v1#page=9 https://arxiv.org/pdf/1411.1477v1#page=10 https://cs.uwaterloo.ca/journals/JIS/VOL19/Brent/brent9.tex https://arxiv.org/pdf/1607.05314v1#page=30",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n = 2 是闭式首个输入。n = 1 时 4n−4 = 0 且 2n−3 = −1，所以第一合取在该点的前提为假，第二合取给出实际数值。",
+      "clause": "closed-form-domain",
+      "conclusion": "Lean 蕴含式覆盖来源中全部有效 n。该前提同时保证有理式分母正且下二项式参数满足 0 ≤ 2n−3 ≤ 4n−3。",
+      "definitions": "对整数 n，来源条件 n ≥ 2 与其对应自然数的 2 ≤ n 等价。",
+      "dependencies": "依赖自然数与整数同序嵌入、有理数序以及自然数减法在被减数足够大时与普通减法一致。",
+      "hypotheses": "当 n ≥ 2 时，4n−3、4n−4、4n−5 分别至少为 5、4、3。闭式二项式的 4n−3 和 2n−3 也都是普通自然数差。",
+      "nonvacuity": "n = 2 满足前提，此时三个分母因子为 5、4、3，闭式所用二项式系数为 C(5,1) = 5。",
+      "quantifiers": "第一合取对所有自然数 n 全称量化，以 2 ≤ n 作为该闭式的唯一前提。",
+      "scope_and_credit": "README 第 9 行对应 Target 第 19 行。预印本式 (5.9) 和刊本式 (27) 都明列 n ≥ 2。https://arxiv.org/pdf/1411.1477v1#page=10 https://cs.uwaterloo.ca/journals/JIS/VOL19/Brent/brent9.tex",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "P₇,₁(1) = −3。该值可用于奇数因子写法，而刊本分式在 n = 1 另用特例。P₇,₁(2) = 1470。",
+      "clause": "numerator-polynomial",
+      "conclusion": "展开 brentS71Polynomial (n : ℚ) 即得 P₇,₁(n)。Krattenthaler 和 Schneider 式 (6.8) 后所列的 P₁ 使用同一组系数。",
+      "definitions": "按五次项到常数项排序的系数为 531、−1960、2800、−1952、668、−90。",
+      "dependencies": "依赖有理数中的自然数幂、加法、减法、乘法及标准嵌入。",
+      "hypotheses": "输入和运算均在 ℚ 内解释，因此系数的符号和所有减法按普通多项式运算保留。",
+      "nonvacuity": "n = 2 时分子为 16·2²·1470 = 94080，除以 60 再乘 5 得 7840。",
+      "quantifiers": "多项式在 ℚ 上定义，主等式对每个 n ≥ 2 以自然数 n 的有理数像代入。",
+      "scope_and_credit": "README 第 15 行对应 Target 第 15 行。原多项式列在预印本式 (5.9) 与刊本式 (27)，两条证明来源都复现了它。https://arxiv.org/pdf/1411.1477v1#page=10 https://cs.uwaterloo.ca/journals/JIS/VOL19/Brent/brent9.tex https://arxiv.org/pdf/1510.07487v1#page=31 https://arxiv.org/pdf/1607.05314v1#page=30",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n = 2 时右式为 (94080/60)·5 = 7840。n = 1 时刊本分式的分母为零，奇数因子写法仍可求值。",
+      "clause": "closed-form",
+      "conclusion": "由阶乘展开得到 C(4n−3,2n−3)/C(4n,2n) = (2n)(2n−1)(2n−2)/((4n)(4n−1)(4n−2)) = (4n−4)/(8(4n−1))。代入可把刊本闭式化成 2n²P₇,₁(n)C(4n,2n)/((4n−1)(4n−3)(4n−5))，即 Bostan、Lairez 和 Salvy 的 [12, Eq. 5.9]。\n\n另一推导取 Krattenthaler 和 Schneider 定理 14(1) 中 s=t=0、k=3，把 2k+1 取为 7。定理给出 S₇,₁(n) = V(n)C(4n,2n)/D(n)，其中 D(n)=(4n−1)(4n−3)(4n−5)，而 V 是次数至多 9 的多项式。直接以整数双和计算 n=1 至 10，并逐点核得 S₇,₁(n)D(n)/C(4n,2n) = 2n²P₇,₁(n)。例如 n=1 得 −6，n=2 得 11760。候选多项式次数为 7，两个多项式之差次数至多 9，却在十个互异点为零，因此恒为零。以上阶乘换算随即给出式 (6.8) 及冻结闭式对所有 n ≥ 2 成立。",
+      "definitions": "分子是 16n²P₇,₁(n)，分母为 (4n−3)(4n−4)(4n−5)，分式外乘 C(4n−3,2n−3)。",
+      "dependencies": "依赖二项式系数的阶乘公式、非零分母下的有理数化简、定理 14(1) 的次数上界以及次数至多九的非零多项式至多有九个根。",
+      "hypotheses": "n ≥ 2 使两个二项式系数的阶乘表达都有合法参数，且刊本分式各因子非零。目标中的自然数减法在此前提下数值精确。",
+      "nonvacuity": "直接求和于 n = 2 得 7840，于 n = 3 得 725256，两点也各自满足闭式。",
+      "quantifiers": "对每一个 n ≥ 2 分别断言有理数等式。左侧含完整双和，右侧的有理因子和二项式系数均只依赖 n。",
+      "scope_and_credit": "README 第 11 行对应 Target 第 20 至 23 行。原作者提出该式并在刊本记录结论。Bostan、Lairez 和 Salvy 给出刊本明示归功的证明，Krattenthaler 和 Schneider 给出另一推导。https://arxiv.org/pdf/1411.1477v1#page=10 https://cs.uwaterloo.ca/journals/JIS/VOL19/Brent/brent9.tex https://arxiv.org/pdf/1510.07487v1#page=31 https://arxiv.org/pdf/1607.05314v1#page=28 https://arxiv.org/pdf/1607.05314v1#page=29 https://arxiv.org/pdf/1607.05314v1#page=30",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n = 1 是来源单列的最小参数值。n = 0 只作为双和的定义值，闭式从 n = 2 起适用。",
+      "clause": "value-at-one",
+      "conclusion": "对角项为零。无序对 {−1,0}、{0,1}、{−1,1} 的贡献分别为 1·2·1、2·1·1、1·1·2，各为 2。每对有两个顺序，和为 2(2+2+2)=12。奇数因子写法也给出 2·(−3)·6/(3·1·(−1))=12。",
+      "definitions": "把 n 取为 1 后，指标为 −1、0、1，对应权重为 1、2、1。三个整数各自的七次幂等于自身。",
+      "dependencies": "依赖 C(2,0)=C(2,2)=1、C(2,1)=2、整数的七次幂和二元合取。",
+      "hypotheses": "两版原文在闭式和多项式之后另列这个值。n = 1 时通项分母有零因子，需要单独断言。",
+      "nonvacuity": "六个非对角有序项都为 2，直接相加得到正的实际值 12。",
+      "quantifiers": "第二合取只断言固定参数 n = 1 的值，独立于第一合取中 n ≥ 2 的假设。",
+      "scope_and_credit": "README 第 17 行对应 Target 第 23、24 行。值 12 由四位原作者在预印本及刊本以普通等号另列，等价式也见 Bostan、Lairez 和 Salvy。https://arxiv.org/pdf/1411.1477v1#page=10 https://cs.uwaterloo.ca/journals/JIS/VOL19/Brent/brent9.tex https://arxiv.org/pdf/1510.07487v1#page=31",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "28fa269c6adfd5e117faca0cfe85e2b0c992aede8ec653af5d67851830e70ffe",
+  "repository": "lean4human/L4H-20261215-024453-2A43-CenteredSeventhPowerDoubleBinomialSumClosedForm",
+  "reviewer_operation": "site-review-y8zl6QiG-tkYWjpT1OyUWuewhmENCiAHHs8BJelsKTw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "永久题号 L4H-20261215-024453-2A43-CenteredSeventhPowerDoubleBinomialSumClosedForm 的冻结管理回执为 HTTP 200，正文与审查上下文相同，状态为 awaiting_review，当前修订和登记的发布修订均为 1。登记的英文题名、陈述、来源和假设与 README 第 1、5 至 17、21、25 行逐字相同。更正实施件的发布请求与登记的双语文字、结构化归功、引用及标签一致。登记和更正实施件的 leanStatement 经 JSON 解码后与冻结 Target.lean 的全部 988 字节相等，含末尾换行，重算 SHA-256 为 3d4b250c838ff48f6069c056476c9eb248a2c0b51cbcabaea1529a87570eefb0。更正的 publication.json 的重算 SHA-256 为 7ec9a50de02349b61a69d119eb71e57086cfe25d958a3a1ee1cb180374b4bb2d，与实施回执相同。https://github.com/lean4human/L4H-20261215-024453-2A43-CenteredSeventhPowerDoubleBinomialSumClosedForm/blob/33ccd92eb14585155b4c2371611ee2cc06027f2f/README.md https://github.com/lean4human/L4H-20261215-024453-2A43-CenteredSeventhPowerDoubleBinomialSumClosedForm/blob/33ccd92eb14585155b4c2371611ee2cc06027f2f/lean/targets/proposition/Target.lean\n\n核对三个固定 PDF 首页署名和版本，重新提取的版式文本与随附文本逐字节一致。预印本、Bostan 等人的论文、Krattenthaler 和 Schneider 的论文 PDF 的 SHA-256 分别为 685c73a751c827e891b9303d60fd2296244592d1d34cc9c5b9587fa0cceae0ed、0823646b5f25479744c3eb2728ec77e731f3ac65d0a0cae7f58d305d15eaa1dd、01728ab7738e4bde990eb62469086b9c975b324cef449a63f463f3af30b3f081。刊本固定 TeX 的 SHA-256 为 07103b4d9477c93e60c51fde96c8490383df8de91df41052eba06992c3fa8da8，与来源标识一致。原预印本第 3 页解释带问号等号和二项式零延拓，第 9 页式 (5.1) 给出双和，第 10 页式 (5.9) 写明闭式域 n ≥ 2 和全部多项式系数，并紧接着以普通等号给出 S₇,₁(1)=12。刊本 §1.1 保留零延拓，§5.1 式 (19)、(27) 保留双和、闭式、量词及单点值。https://arxiv.org/pdf/1411.1477v1#page=3 https://arxiv.org/pdf/1411.1477v1#page=9 https://arxiv.org/pdf/1411.1477v1#page=10 https://cs.uwaterloo.ca/journals/JIS/VOL19/Brent/brent9.tex\n\n刊本 TeX 第 638 至 644 行明确把 eq:S17 所标的历史猜想列在 Bostan、Lairez 和 Salvy 已证明的结果之中。第 734 至 737 行的 Bostan15 指向 arXiv:1510.07487v1。该版本印刷页和 PDF 页均为 31 的 §7.3.2，作者在标作 [12, Eq. 5.9] 的展示中给出相同双和的等价公式。该节说明计算用交换指标等对称性去除绝对值，采用生成函数的形式积分表示和递推，并说明可用 Petkovšek 算法求取超几何形式。七次幂的同类对称归约来自严格单调性。若记 bᵢ=C(2n,n+i)，先交换指标得 S = 2∑_{−n≤j<i≤n} bᵢbⱼ(i⁷−j⁷)，再以 (i,j) ↦ (−j,−i) 和 b₋ᵢ = bᵢ 把它化成 4∑_{−n≤j<i≤n} bᵢbⱼi⁷。第 6 条脚注指向积分表示所附的代码。Krattenthaler 和 Schneider 的 arXiv:1607.05314v1 第 28 页定理 14(1) 与式 (6.3) 给出所需次数界，第 29 至 30 页注 15(2) 说明插值，第 30 页式 (6.8) 给出同一刊本式。逐条审计给出两种闭式的换算和十个插值节点的复核依据。https://cs.uwaterloo.ca/journals/JIS/VOL19/Brent/brent9.tex https://arxiv.org/pdf/1510.07487v1#page=31 https://arxiv.org/pdf/1607.05314v1#page=28 https://arxiv.org/pdf/1607.05314v1#page=29 https://arxiv.org/pdf/1607.05314v1#page=30\n\n登记为 written-result 并使用 proved-in-source 标签。四位原作者保留在登记作者及 2014 年 original-conjecture 引用中。刊本条目提供完整陈述和直接归功，两份实际给出证明的来源各登记为 prior-solution。对 n = 0 至 20 直接求双和并以整数和精确有理数校核奇数因子写法，包括参数为一的值，也对 n = 2 至 20 校核冻结闭式。指定实施件交付的是题面声明，本审查对 Lean 和归功采用源码静态核对。\n\n实际接受格式取自 remark3Item2/remark3Item2 的 request.json、response.json、after.json 和 disclosure.json。响应、后读和披露均为 HTTP 200，后读状态为 submitted，披露 outcome 为 accepted。去掉 agentDisclosure 后按键排序并以紧凑 UTF-8 JSON 序列化，参考请求 SHA-256 为 777da0229f270153680a198c2ce62446aadd9f9033ddb265293263126be8daf2，与披露的 requestDigest 相等。参考响应正文以同法计算为 dec5b2abdeb65c70046d6bc5bbb15531437e4fa7ab63fdcf82549fd71c0040a6，与 responseDigest 相等。本件按该接纳样例和 ProblemReviewInput 的业务字段核验，reading 的 en 和 zh 各只含三个纯文字字段。每个 proposal 引文均在对应冻结文件中逐字存在，audit 的九个 matches 按同一顺序对应各条 id。",
+  "source_digest": "37fb061113ed3d809b9c56db10e74952dc4c668bbd5e29848cf97815a74be003",
+  "target_id": "proposition"
+}
