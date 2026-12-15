@@ -12,21 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "3d4b250c838ff48f6069c056476c9eb248a2c0b51cbcabaea1529a87570eefb0",
-      "source": {
-        "revision": "33ccd92eb14585155b4c2371611ee2cc06027f2f",
-        "path": "README.md",
-        "sha256": "37fb061113ed3d809b9c56db10e74952dc4c668bbd5e29848cf97815a74be003",
-        "authors": [
-          "Richard P. Brent",
-          "Hideyuki Ohtsuka",
-          "Judy-anne H. Osborn",
-          "Helmut Prodinger"
-        ],
-        "locator": "Journal of Integer Sequences 19 (2016), Article 16.3.7, Section 5.1, equation (27) and the adjoining value at one. The sum is defined in equation (19). The original conjecture is in arXiv:1411.1477v1 (6 November 2014), Section 5, p. 10, equation (5.9), followed by the value at one. See p. 9, equation (5.1), for the sum and p. 3 for the conjecture notation.",
-        "prior_credit": "The journal version states the complete result in Section 5.1, equation (27). The opening paragraph of Section 5 credits Alin Bostan, Pierre Lairez and Bruno Salvy, whose Multiple Binomial Sums, arXiv:1510.07487v1 (26 October 2015), p. 31, Section 7.3.2, proves an equivalent binomial form in the display marked [12, Eq. 5.9]. That form also evaluates to twelve at one. Christian Krattenthaler and Carsten Schneider give a separate derivation in arXiv:1607.05314v1 (18 July 2016), Theorem 14(1) and equation (6.3) on p. 28, Remark 15(2) on pp. 29–30, and equation (6.8) on p. 30. The value at one also follows by evaluating the defining sum directly."
-      },
       "reading": {
         "en": {
           "statement": "Define the centered double binomial sum by\n\n$$S_{7,1}(n)=\\sum_{i=-n}^{n}\\sum_{j=-n}^{n}\\binom{2n}{n+i}\\binom{2n}{n+j}\\lvert i^7-j^7\\rvert.$$\n\nThe identity conjectured in the 2014 preprint and stated in the 2016 journal version holds for every integer $n\\ge 2$.\n\n$$S_{7,1}(n)=\\frac{16n^2P_{7,1}(n)}{(4n-3)(4n-4)(4n-5)}\\binom{4n-3}{2n-3}.$$\n\nThe polynomial in the numerator is\n\n$$P_{7,1}(n)=531n^5-1960n^4+2800n^3-1952n^2+668n-90.$$\n\nBoth versions give the special value $S_{7,1}(1)=12$.",
@@ -38,7 +23,46 @@
           "title": "七次幂差绝对值加权的中心双重二项式和闭式",
           "value": "形式化陈述固定了七次幂恒等式中的有理因子和二项式系数，并单独保留参数为一时的值。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "n = 0 时定义值为 0。n = 1 时刊本分式分母含零因子，来源另列 12。n = 2 时闭式首次生效，分母为 60，双和为 7840。指标在任一端点时相应二项式系数为 1。",
+        "correspondence": {
+          "conclusion": "第一项断言双和等于 16n²P₇,₁(n) 除以三个连续因子的乘积 (4n−3)(4n−4)(4n−5)，再乘 C(4n−3,2n−3)。第二项断言 S₇,₁(1) = 12。",
+          "correspondence": "冻结 Target 第 7 至 11 行以自然数为参数、整数为指标，在有理数中计算双和。第 14、15 行给出源多项式，第 18 至 24 行把闭式的全称断言与单点等式合取。索引先限定在闭区间，再转为 Nat.choose 所需的自然数。有理数算术精确表达闭式。https://github.com/lean4human/L4H-20261215-024453-2A43-CenteredSeventhPowerDoubleBinomialSumClosedForm/blob/33ccd92eb14585155b4c2371611ee2cc06027f2f/README.md#L3-L25 https://github.com/lean4human/L4H-20261215-024453-2A43-CenteredSeventhPowerDoubleBinomialSumClosedForm/blob/33ccd92eb14585155b4c2371611ee2cc06027f2f/lean/targets/proposition/Target.lean#L6-L24",
+          "definitions": "预印本式 (3.1)、(5.1) 与刊本式 (19) 定义中心双和。取幂次七、绝对值外指数一，两个二项式系数的有效支集把整数指标各自限制在含端点的区间 [−n,n]。预印本式 (5.9) 和刊本式 (27) 给出同一个五次多项式。https://arxiv.org/pdf/1411.1477v1#page=3 https://arxiv.org/pdf/1411.1477v1#page=4 https://arxiv.org/pdf/1411.1477v1#page=9 https://arxiv.org/pdf/1411.1477v1#page=10 https://cs.uwaterloo.ca/journals/JIS/VOL19/Brent/brent9.tex",
+          "hypotheses": "双和参数是非负整数。闭式只要求 n ≥ 2，且覆盖每个满足条件的 n。参数为一的数值是单列断言。两个指标随固定 n 独立遍历整数闭区间。",
+          "reviewer": "site-review-y8zl6QiG-tkYWjpT1OyUWuewhmENCiAHHs8BJelsKTw",
+          "scope": "核对永久题号 L4H-20261215-024453-2A43-CenteredSeventhPowerDoubleBinomialSumClosedForm 的冻结修订 1、原预印本、刊本及两条已登记的文献证明。审查对应当前七次幂闭式及其参数为一的特例，Lean 部分依据题面源码静态核对。",
+          "source_statement": "Brent、Ohtsuka、Osborn 和 Prodinger 在 arXiv:1411.1477v1 第 10 页 §5 式 (5.9) 用带问号的等号提出七次幂闭式，并在同处用普通等号给出参数为一的值。2016 年 Journal of Integer Sequences 第 19 卷文章 16.3.7 的 §5.1 式 (27) 陈述闭式和特例。刊本 §5 首段将证明归功于 Bostan、Lairez 和 Salvy。https://arxiv.org/pdf/1411.1477v1#page=10 https://cs.uwaterloo.ca/journals/JIS/VOL19/Brent/brent9.tex https://arxiv.org/pdf/1510.07487v1#page=31"
+        },
+        "dependencies": "冻结文件导入 Mathlib 并使用 BigOperators、Finset.Icc、Nat.choose 和有理数算术。文献证明使用对称性、生成函数与递推，另一推导以定理 14(1) 的次数界作插值。等价闭式通过阶乘恒等式换算。https://arxiv.org/pdf/1510.07487v1#page=31 https://arxiv.org/pdf/1607.05314v1#page=28 https://arxiv.org/pdf/1607.05314v1#page=29 https://arxiv.org/pdf/1607.05314v1#page=30",
+        "domains": "参数 n ∈ ℕ。两个指标属于 ℤ，各自取 −n 至 n。两个 Nat.choose 的结果是非负整数，经嵌入后在 ℚ 中计算权重、绝对值、等式及分式。",
+        "evidence": {
+          "audit_sha256": "3e2e342dc4a5a9d58fb5e2063af07616954ad302fdaedc03f13cf14e45a77da5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "28fa269c6adfd5e117faca0cfe85e2b0c992aede8ec653af5d67851830e70ffe"
+        },
+        "nonvacuity": "n = 1 时指标为 −1、0、1，六个非对角项均非零。n = 2 满足闭式前提，双和及闭式都给出 7840。",
+        "preparer": "site-publication-33ccd92eb14585155b4c2371611ee2cc06027f2f",
+        "reviewer": "site-review-y8zl6QiG-tkYWjpT1OyUWuewhmENCiAHHs8BJelsKTw",
+        "source_sha256": "37fb061113ed3d809b9c56db10e74952dc4c668bbd5e29848cf97815a74be003",
+        "target_digest": "3d4b250c838ff48f6069c056476c9eb248a2c0b51cbcabaea1529a87570eefb0"
+      },
+      "source": {
+        "authors": [
+          "Richard P. Brent",
+          "Hideyuki Ohtsuka",
+          "Judy-anne H. Osborn",
+          "Helmut Prodinger"
+        ],
+        "locator": "Journal of Integer Sequences 19 (2016), Article 16.3.7, Section 5.1, equation (27) and the adjoining value at one. The sum is defined in equation (19). The original conjecture is in arXiv:1411.1477v1 (6 November 2014), Section 5, p. 10, equation (5.9), followed by the value at one. See p. 9, equation (5.1), for the sum and p. 3 for the conjecture notation.",
+        "path": "README.md",
+        "prior_credit": "The journal version states the complete result in Section 5.1, equation (27). The opening paragraph of Section 5 credits Alin Bostan, Pierre Lairez and Bruno Salvy, whose Multiple Binomial Sums, arXiv:1510.07487v1 (26 October 2015), p. 31, Section 7.3.2, proves an equivalent binomial form in the display marked [12, Eq. 5.9]. That form also evaluates to twelve at one. Christian Krattenthaler and Carsten Schneider give a separate derivation in arXiv:1607.05314v1 (18 July 2016), Theorem 14(1) and equation (6.3) on p. 28, Remark 15(2) on pp. 29–30, and equation (6.8) on p. 30. The value at one also follows by evaluating the defining sum directly.",
+        "revision": "33ccd92eb14585155b4c2371611ee2cc06027f2f",
+        "sha256": "37fb061113ed3d809b9c56db10e74952dc4c668bbd5e29848cf97815a74be003"
+      },
+      "state": "ready",
+      "target_digest": "3d4b250c838ff48f6069c056476c9eb248a2c0b51cbcabaea1529a87570eefb0"
     }
   }
 }
