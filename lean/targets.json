@@ -9,5 +9,36 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-024453-2A43-CenteredSeventhPowerDoubleBinomialSumClosedForm",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "3d4b250c838ff48f6069c056476c9eb248a2c0b51cbcabaea1529a87570eefb0",
+      "source": {
+        "revision": "33ccd92eb14585155b4c2371611ee2cc06027f2f",
+        "path": "README.md",
+        "sha256": "37fb061113ed3d809b9c56db10e74952dc4c668bbd5e29848cf97815a74be003",
+        "authors": [
+          "Richard P. Brent",
+          "Hideyuki Ohtsuka",
+          "Judy-anne H. Osborn",
+          "Helmut Prodinger"
+        ],
+        "locator": "Journal of Integer Sequences 19 (2016), Article 16.3.7, Section 5.1, equation (27) and the adjoining value at one. The sum is defined in equation (19). The original conjecture is in arXiv:1411.1477v1 (6 November 2014), Section 5, p. 10, equation (5.9), followed by the value at one. See p. 9, equation (5.1), for the sum and p. 3 for the conjecture notation.",
+        "prior_credit": "The journal version states the complete result in Section 5.1, equation (27). The opening paragraph of Section 5 credits Alin Bostan, Pierre Lairez and Bruno Salvy, whose Multiple Binomial Sums, arXiv:1510.07487v1 (26 October 2015), p. 31, Section 7.3.2, proves an equivalent binomial form in the display marked [12, Eq. 5.9]. That form also evaluates to twelve at one. Christian Krattenthaler and Carsten Schneider give a separate derivation in arXiv:1607.05314v1 (18 July 2016), Theorem 14(1) and equation (6.3) on p. 28, Remark 15(2) on pp. 29–30, and equation (6.8) on p. 30. The value at one also follows by evaluating the defining sum directly."
+      },
+      "reading": {
+        "en": {
+          "statement": "Define the centered double binomial sum by\n\n$$S_{7,1}(n)=\\sum_{i=-n}^{n}\\sum_{j=-n}^{n}\\binom{2n}{n+i}\\binom{2n}{n+j}\\lvert i^7-j^7\\rvert.$$\n\nThe identity conjectured in the 2014 preprint and stated in the 2016 journal version holds for every integer $n\\ge 2$.\n\n$$S_{7,1}(n)=\\frac{16n^2P_{7,1}(n)}{(4n-3)(4n-4)(4n-5)}\\binom{4n-3}{2n-3}.$$\n\nThe polynomial in the numerator is\n\n$$P_{7,1}(n)=531n^5-1960n^4+2800n^3-1952n^2+668n-90.$$\n\nBoth versions give the special value $S_{7,1}(1)=12$.",
+          "title": "Closed form for the centered seventh-power double binomial sum",
+          "value": "The formal statement records the specific rational factor and binomial coefficient in the seventh-power identity, together with the exceptional value at one."
+        },
+        "zh": {
+          "statement": "定义中心双重二项式和\n\n$$S_{7,1}(n)=\\sum_{i=-n}^{n}\\sum_{j=-n}^{n}\\binom{2n}{n+i}\\binom{2n}{n+j}\\lvert i^7-j^7\\rvert.$$\n\n2014 年预印本提出、2016 年刊本列为恒等式的闭式对每个整数 $n\\ge 2$ 成立。\n\n$$S_{7,1}(n)=\\frac{16n^2P_{7,1}(n)}{(4n-3)(4n-4)(4n-5)}\\binom{4n-3}{2n-3}.$$\n\n分子中的多项式为\n\n$$P_{7,1}(n)=531n^5-1960n^4+2800n^3-1952n^2+668n-90.$$\n\n两版均另列特例 $S_{7,1}(1)=12$。",
+          "title": "七次幂差绝对值加权的中心双重二项式和闭式",
+          "value": "形式化陈述固定了七次幂恒等式中的有理因子和二项式系数，并单独保留参数为一时的值。"
+        }
+      }
+    }
+  }
 }
